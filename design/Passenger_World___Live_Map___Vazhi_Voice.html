@@ -1,0 +1,948 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VAZHIAI — Passenger World &amp; Vazhi Voice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0d49a5cc763f112c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD165',
+        'on-primary': '#3F2E00',
+        'primary-container': '#EAB308',
+        'on-primary-container': '#604700',
+        'secondary': '#4AE176',
+        'on-secondary': '#003915',
+        'secondary-container': '#00B954',
+        'on-secondary-container': '#004119',
+        'tertiary': '#ADDDFF',
+        'on-tertiary': '#00344C',
+        'tertiary-container': '#60C5FF',
+        'on-tertiary-container': '#005072',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#151311',
+        'on-background': '#E8E1DD',
+        'surface': '#151311',
+        'surface-dim': '#151311',
+        'surface-bright': '#3C3936',
+        'surface-container-lowest': '#100E0C',
+        'surface-container-low': '#1D1B19',
+        'surface-container': '#221F1D',
+        'surface-container-high': '#2C2927',
+        'surface-container-highest': '#373432',
+        'on-surface': '#E8E1DD',
+        'surface-variant': '#4F4633',
+        'on-surface-variant': '#D3C5AC',
+        'outline': '#9B8F79',
+        'outline-variant': '#4F4633',
+        'inverse-surface': '#E8E1DD',
+        'inverse-on-surface': '#33302D',
+        'inverse-primary': '#785A00',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes vazhiPulse {
+      0%, 100% { transform: scale(1); opacity: 0.55; }
+      50% { transform: scale(1.18); opacity: 0.15; }
+    }
+    .voice-ring { animation: vazhiPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    .reduced-motion * { animation: none !important; transition-duration: 0ms !important; }
+    .map-3d-tilt {
+      transform: perspective(1100px) rotateX(28deg) scale(1.08);
+      transform-origin: center 55%;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: #100E0C; }
+    ::-webkit-scrollbar-thumb { background: #4F4633; border-radius: 2px; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div id="app-root" class="relative min-h-screen w-full overflow-hidden bg-surface-container-lowest flex flex-col">
+
+    <!-- FULL-BLEED INTERACTIVE CITY MAP CANVAS -->
+    <div id="map-viewport" class="absolute inset-0 z-0 overflow-hidden bg-surface-container-lowest transition-transform duration-surface-enter ease-surface-enter">
+      <canvas id="city-map-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+      <!-- Subtle vignette for HUD legibility -->
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-surface-container-lowest/70 via-transparent to-surface-container-lowest/85"></div>
+    </div>
+
+    <!-- TOP SPATIAL TELEMETRY BAR -->
+    <header class="relative z-20 mx-gutter-lg mt-gutter-lg rounded bg-surface-container-low/95 border border-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <!-- Animated VazhiAI Identity Mark -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-sm bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">hub</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg tracking-tight text-on-surface">VAZHIAI</span>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-surface-container-high border border-secondary/40 text-secondary font-mono">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm">SIMULATED LIVE</span>
+              </span>
+            </div>
+            <p data-design-text-token="label-sm" class="font-mono text-label-sm text-outline">MADURAI DIGITAL TWIN · 32 STOPS · 10 ROUTES</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portal Navigation & Map Controls -->
+      <nav aria-label="Portal Navigation" class="flex flex-wrap items-center gap-gutter-sm">
+        <span data-design-text-token="label-lg" class="px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-body text-label-lg">Passenger World</span>
+        <a href="../driver-portal/DriverPortal.html" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary hover:text-on-surface font-body text-label-lg transition-colors duration-state-change">Driver Console</a>
+        <a href="../command-center/CommandCenter.html" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary hover:text-on-surface font-body text-label-lg transition-colors duration-state-change">Command Center</a>
+      </nav>
+
+      <!-- Live Clock & Display Toggles -->
+      <div class="flex items-center gap-gutter-sm">
+        <div class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">directions_bus</span>
+          <span id="active-bus-count" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">25/25</span>
+          <span class="text-outline-variant">|</span>
+          <span id="sim-clock" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">10:42:00</span>
+        </div>
+        <button id="btn-toggle-3d" type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container text-on-surface border border-outline-variant hover:border-primary font-mono text-label-sm transition-colors duration-state-change" aria-pressed="false">
+          3D TILT
+        </button>
+        <button id="btn-toggle-motion" type="button" title="Toggle Reduced Motion" class="w-8 h-8 rounded-sm bg-surface-container text-on-surface border border-outline-variant hover:border-primary inline-flex items-center justify-center transition-colors duration-state-change" aria-label="Toggle reduced motion">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">animation</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN SPATIAL WORKSPACE -->
+    <main class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg p-gutter-lg pointer-events-none">
+
+      <!-- LEFT RAIL: JOURNEY PLANNER & LIVE JOURNEY -->
+      <section aria-label="Journey Intelligence" class="lg:col-span-4 xl:col-span-3 flex flex-col gap-gutter-md pointer-events-auto max-h-[calc(100vh-180px)] overflow-y-auto pr-1">
+        <!-- Journey Search Card -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded bg-surface-container-low/95 border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between">
+            <div>
+              <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Journey Planner</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Real-time simulated ETA &amp; routing</p>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">route</span>
+          </header>
+
+          <form id="journey-form" class="flex flex-col gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-outline">ORIGIN STOP</span>
+              <select id="select-origin" class="w-full rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                <!-- Populated by JS -->
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-outline">DESTINATION STOP</span>
+              <select id="select-dest" class="w-full rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                <!-- Populated by JS -->
+              </select>
+            </label>
+
+            <div class="grid grid-cols-3 gap-gutter-xs pt-gutter-xs">
+              <button type="button" data-pref="fastest" class="pref-btn px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary font-mono text-label-sm text-center">Fastest</button>
+              <button type="button" data-pref="transfers" class="pref-btn px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant font-mono text-label-sm text-center">Direct</button>
+              <button type="button" data-pref="accessible" class="pref-btn px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant font-mono text-label-sm text-center">Accessible</button>
+            </div>
+
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary hover:bg-primary-container font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">navigation</span>
+              <span data-design-text-token="label-lg">Find Simulated Bus</span>
+            </button>
+          </form>
+        </article>
+
+        <!-- RECOMMENDED ROUTE / LIVE JOURNEY CARD -->
+        <article id="journey-result-card" class="rounded bg-surface-container-low/95 border border-primary/50 p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-primary">RECOMMENDED · SIMULATED</span>
+              <h2 id="rec-bus-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface mt-0.5">Bus VZ-01 · Route R1</h2>
+            </div>
+            <span id="rec-eta-badge" class="px-gutter-sm py-gutter-xs rounded-sm bg-secondary text-on-secondary font-mono text-label-sm tabular-nums">ETA 3m</span>
+          </header>
+
+          <div class="grid grid-cols-3 gap-gutter-sm p-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant">
+            <div>
+              <span class="block font-mono text-label-sm text-outline">BOARDING</span>
+              <span id="rec-boarding" class="font-body text-body-md text-on-surface font-semibold">Mattuthavani</span>
+            </div>
+            <div>
+              <span class="block font-mono text-label-sm text-outline">STOPS</span>
+              <span id="rec-stops" class="font-mono text-mono-md text-on-surface tabular-nums">5 stops</span>
+            </div>
+            <div>
+              <span class="block font-mono text-label-sm text-outline">TRAVEL</span>
+              <span id="rec-travel-time" class="font-mono text-mono-md text-primary tabular-nums">18 min</span>
+            </div>
+          </div>
+
+          <p id="rec-instruction" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Bus VZ-01 is approaching Mattuthavani Bay 2 in the correct direction toward Periyar Bus Stand.
+          </p>
+
+          <!-- Live Journey Progress (hidden until user clicks Board) -->
+          <div id="live-journey-panel" class="hidden flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-label-sm text-secondary">LIVE JOURNEY ACTIVE</span>
+              <span id="live-progress-pct" class="font-mono text-label-sm text-primary tabular-nums">24%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+              <div id="live-progress-bar" class="h-full bg-secondary transition-transform duration-surface-enter" style="width: 24%;"></div>
+            </div>
+            <div class="flex items-center justify-between text-body-md">
+              <span id="live-next-stop" class="text-on-surface">Next: Goripalayam</span>
+              <button id="btn-cancel-journey" type="button" class="font-mono text-label-sm text-error hover:underline">Cancel</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button id="btn-start-journey" type="button" class="flex-1 px-gutter-md py-gutter-sm rounded-sm bg-secondary text-on-secondary hover:bg-secondary-container font-body text-label-lg transition-colors duration-state-change">
+              Start Live Journey
+            </button>
+            <button id="btn-speak-rec" type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container border border-outline-variant hover:border-primary text-on-surface font-body text-label-lg inline-flex items-center gap-1" aria-label="Speak recommendation">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- SAVED PLACES & QUICK QUERIES -->
+        <article class="rounded bg-surface-container-low/95 border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <span class="font-mono text-label-sm text-outline">QUICK CORRIDORS · MADURAI</span>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button type="button" class="quick-route-btn px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant hover:border-primary font-body text-body-md text-on-surface" data-from="Mattuthavani" data-to="Periyar">Mattuthavani → Periyar</button>
+            <button type="button" class="quick-route-btn px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant hover:border-primary font-body text-body-md text-on-surface" data-from="Arapalayam" data-to="Thiruparankundram">Arapalayam → Thiruparankundram</button>
+            <button type="button" class="quick-route-btn px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant hover:border-primary font-body text-body-md text-on-surface" data-from="Anna Nagar" data-to="Simmakkal">Anna Nagar → Simmakkal</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- CENTER SPACER FOR MAP VISIBILITY -->
+      <div class="hidden lg:block lg:col-span-4 xl:col-span-6"></div>
+
+      <!-- RIGHT RAIL: SELECTED VEHICLE / STOP INSPECTOR & VAZHI TRANSCRIPT -->
+      <section aria-label="Live Telemetry Inspector" class="lg:col-span-4 xl:col-span-3 flex flex-col gap-gutter-md pointer-events-auto max-h-[calc(100vh-180px)] overflow-y-auto">
+        <!-- Vehicle / Stop Detail Panel -->
+        <article id="inspector-card" class="rounded bg-surface-container-low/95 border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between">
+            <div>
+              <span id="insp-badge" class="font-mono text-label-sm text-secondary">VEHICLE TELEMETRY · SIMULATED</span>
+              <h2 id="insp-title" class="font-headline text-title-lg text-on-surface mt-0.5">VZ-01 · Route R1</h2>
+            </div>
+            <span id="insp-status" class="px-gutter-sm py-0.5 rounded-sm bg-secondary/20 text-secondary border border-secondary/40 font-mono text-label-sm">ACTIVE</span>
+          </header>
+
+          <div class="grid grid-cols-2 gap-gutter-sm text-body-md">
+            <div class="p-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant">
+              <span class="block font-mono text-label-sm text-outline">OPERATOR</span>
+              <span id="insp-operator" class="text-on-surface font-medium">TNSTC Madurai</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant">
+              <span class="block font-mono text-label-sm text-outline">SPEED</span>
+              <span id="insp-speed" class="font-mono text-on-surface tabular-nums">34 km/h</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant">
+              <span class="block font-mono text-label-sm text-outline">NEXT STOP</span>
+              <span id="insp-next" class="text-on-surface font-medium">Goripalayam</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant">
+              <span class="block font-mono text-label-sm text-outline">OCCUPANCY</span>
+              <span id="insp-occ" class="font-mono text-primary tabular-nums">28 / 50</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <span class="font-mono text-label-sm text-outline">MAP FILTER</span>
+            <div class="flex gap-gutter-xs">
+              <button type="button" id="filter-all" class="map-filter-btn px-gutter-sm py-0.5 rounded-sm bg-primary text-on-primary font-mono text-label-sm">ALL (25)</button>
+              <button type="button" id="filter-delayed" class="map-filter-btn px-gutter-sm py-0.5 rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant font-mono text-label-sm">DELAYED</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- VAZHI CONVERSATION HISTORY -->
+        <article class="rounded bg-surface-container-low/95 border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between">
+            <span class="font-mono text-label-sm text-primary">VAZHI VOICE LOG</span>
+            <button id="btn-clear-chat" type="button" class="font-mono text-label-sm text-outline hover:text-on-surface">Clear</button>
+          </header>
+          <div id="voice-history" class="flex flex-col gap-gutter-sm max-h-48 overflow-y-auto text-body-md">
+            <div class="p-gutter-sm rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant">
+              <span class="block font-mono text-label-sm text-primary mb-0.5">VAZHI · EN/TA</span>
+              Vanakkam! Ask me in English, Tamil, or Tanglish — try &#34;Mattuthavani lendhu Periyar epdi porathu?&#34;
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- BOTTOM-CENTER VAZHI VOICE INTELLIGENCE DOCK -->
+    <footer class="relative z-30 mx-auto mb-gutter-lg w-full max-w-3xl px-gutter-lg">
+      <div class="rounded bg-surface-container-low/95 border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <!-- Large Animated Voice Orb + State -->
+          <div class="flex items-center gap-gutter-md">
+            <div class="relative flex items-center justify-center">
+              <span id="voice-pulse-ring" class="voice-ring absolute inset-0 rounded-full bg-primary/40 hidden"></span>
+              <button id="btn-voice-orb" type="button" aria-label="Activate Vazhi Voice Assistant" class="relative w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container active:scale-95 transition-transform duration-state-change">
+                <span id="voice-orb-icon" class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mic</span>
+              </button>
+            </div>
+            <div>
+              <div class="flex items-center gap-gutter-sm">
+                <span id="voice-state-label" class="font-headline text-title-md text-on-surface">VAZHI VOICE READY</span>
+                <span id="voice-cap-badge" class="font-mono text-label-sm text-outline">MIC + TEXT</span>
+              </div>
+              <!-- Live Waveform Bars -->
+              <div id="waveform-bars" class="flex items-end gap-1 h-4 mt-1" aria-hidden="true">
+                <span class="w-1 bg-primary/60 rounded-full h-1.5 transition-all duration-100"></span>
+                <span class="w-1 bg-primary/80 rounded-full h-3 transition-all duration-100"></span>
+                <span class="w-1 bg-primary rounded-full h-2 transition-all duration-100"></span>
+                <span class="w-1 bg-secondary rounded-full h-3.5 transition-all duration-100"></span>
+                <span class="w-1 bg-primary rounded-full h-2.5 transition-all duration-100"></span>
+                <span class="w-1 bg-primary/80 rounded-full h-4 transition-all duration-100"></span>
+                <span class="w-1 bg-primary/60 rounded-full h-1.5 transition-all duration-100"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Language & Speech Controls -->
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <select id="voice-lang" aria-label="Preferred Voice Language" class="rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-sm py-1 font-mono text-label-sm text-on-surface focus:border-primary focus:ring-0">
+              <option value="tanglish">Tanglish (TA-EN)</option>
+              <option value="en-IN">English (IN)</option>
+              <option value="ta-IN">Tamil (தமிழ்)</option>
+              <option value="hi-IN">Hindi (हिन्दी)</option>
+            </select>
+            <select id="voice-speed" aria-label="Speaking Speed" class="rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-sm py-1 font-mono text-label-sm text-on-surface focus:border-primary focus:ring-0">
+              <option value="1">1.0x</option>
+              <option value="0.8">0.8x Slow</option>
+              <option value="1.2">1.2x Fast</option>
+            </select>
+            <button id="btn-stop-speech" type="button" class="px-gutter-sm py-1 rounded-sm bg-surface-container border border-outline-variant hover:border-error text-on-surface-variant hover:text-error font-mono text-label-sm" title="Stop Speaking">STOP</button>
+            <button id="btn-repeat-speech" type="button" class="px-gutter-sm py-1 rounded-sm bg-surface-container border border-outline-variant hover:border-primary text-on-surface-variant hover:text-primary font-mono text-label-sm" title="Repeat Last Response">REPEAT</button>
+          </div>
+        </div>
+
+        <!-- Text Fallback & Natural Language Command Bar -->
+        <form id="voice-text-form" class="flex items-center gap-gutter-sm">
+          <input id="voice-text-input" type="text" placeholder="Ask Vazhi: &#34;Mattuthavani lendhu Periyar epdi porathu?&#34; or &#34;Show delayed buses&#34;" class="flex-1 rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0 focus:outline-none">
+          <button type="submit" class="px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary hover:bg-primary-container font-body text-label-lg">Ask</button>
+        </form>
+
+        <!-- One-tap Test Prompts -->
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <span class="font-mono text-label-sm text-outline mr-1">TRY:</span>
+          <button type="button" class="voice-chip px-gutter-sm py-0.5 rounded-sm bg-surface-container border border-outline-variant hover:border-primary font-mono text-label-sm text-on-surface-variant hover:text-on-surface">&#34;Mattuthavani lendhu Periyar epdi porathu?&#34;</button>
+          <button type="button" class="voice-chip px-gutter-sm py-0.5 rounded-sm bg-surface-container border border-outline-variant hover:border-primary font-mono text-label-sm text-on-surface-variant hover:text-on-surface">&#34;How many buses are running?&#34;</button>
+          <button type="button" class="voice-chip px-gutter-sm py-0.5 rounded-sm bg-surface-container border border-outline-variant hover:border-primary font-mono text-label-sm text-on-surface-variant hover:text-on-surface">&#34;Show delayed vehicles&#34;</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Safe storage helper for sandboxed iframes
+      const safeStorage = {
+        get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+        set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+      };
+
+      // ==========================================
+      // 1. MADURAI LIVING CITY SIMULATION ENGINE
+      // ==========================================
+      const STOPS = [
+        { id: 'S01', name: 'Mattuthavani', x: 0.78, y: 0.22, hub: true },
+        { id: 'S02', name: 'KK Nagar', x: 0.70, y: 0.30 },
+        { id: 'S03', name: 'Anna Nagar', x: 0.64, y: 0.36 },
+        { id: 'S04', name: 'Goripalayam', x: 0.52, y: 0.40, hub: true },
+        { id: 'S05', name: 'Simmakkal', x: 0.46, y: 0.48 },
+        { id: 'S06', name: 'Periyar', x: 0.42, y: 0.58, hub: true },
+        { id: 'S07', name: 'Palanganatham', x: 0.32, y: 0.68 },
+        { id: 'S08', name: 'Thiruparankundram', x: 0.22, y: 0.82, hub: true },
+        { id: 'S09', name: 'Arapalayam', x: 0.30, y: 0.44, hub: true },
+        { id: 'S10', name: 'Kalavasal', x: 0.24, y: 0.54 },
+        { id: 'S11', name: 'Ellis Nagar', x: 0.36, y: 0.60 },
+        { id: 'S12', name: 'Teppakulam', x: 0.66, y: 0.56, hub: true },
+        { id: 'S13', name: 'Munichalai', x: 0.56, y: 0.54 },
+        { id: 'S14', name: 'Nelpettai', x: 0.50, y: 0.50 },
+        { id: 'S15', name: 'Sellur', x: 0.44, y: 0.32 },
+        { id: 'S16', name: 'Bibikulam', x: 0.54, y: 0.26 },
+        { id: 'S17', name: 'Tallakulam', x: 0.56, y: 0.34 },
+        { id: 'S18', name: 'Alagar Kovil Rd', x: 0.60, y: 0.20 },
+        { id: 'S19', name: 'K.Pudur', x: 0.68, y: 0.18 },
+        { id: 'S20', name: 'Othakadai', x: 0.88, y: 0.14 },
+        { id: 'S21', name: 'Vilangudi', x: 0.26, y: 0.28 },
+        { id: 'S22', name: 'Fathima College', x: 0.34, y: 0.36 },
+        { id: 'S23', name: 'Bypass Road', x: 0.20, y: 0.62 },
+        { id: 'S24', name: 'Pasumalai', x: 0.26, y: 0.74 },
+        { id: 'S25', name: 'Thirunagar', x: 0.16, y: 0.88 },
+        { id: 'S26', name: 'Jaihindpuram', x: 0.40, y: 0.70 },
+        { id: 'S27', name: 'Villapuram', x: 0.48, y: 0.76 },
+        { id: 'S28', name: 'Avaniyapuram', x: 0.54, y: 0.86 },
+        { id: 'S29', name: 'Vandalur Gate', x: 0.74, y: 0.66 },
+        { id: 'S30', name: 'Viraganoor', x: 0.82, y: 0.60 },
+        { id: 'S31', name: 'Uthangudi', x: 0.84, y: 0.26 },
+        { id: 'S32', name: 'Iyer Bungalow', x: 0.58, y: 0.14 }
+      ];
+
+      const ROUTES = [
+        { id: 'R1', name: 'Mattuthavani — Periyar Express', color: '#FFD165', stops: ['S01', 'S02', 'S03', 'S04', 'S05', 'S06'] },
+        { id: 'R2', name: 'Arapalayam — Thiruparankundram', color: '#4AE176', stops: ['S09', 'S10', 'S11', 'S06', 'S07', 'S24', 'S08', 'S25'] },
+        { id: 'R3', name: 'Mattuthavani — Teppakulam Ring', color: '#ADDDFF', stops: ['S01', 'S03', 'S12', 'S13', 'S14', 'S05', 'S04', 'S17', 'S01'] },
+        { id: 'R4', name: 'Periyar — Avaniyapuram', color: '#EAB308', stops: ['S06', 'S26', 'S27', 'S28'] },
+        { id: 'R5', name: 'Sellur — Iyer Bungalow', color: '#4AE176', stops: ['S06', 'S05', 'S15', 'S16', 'S18', 'S32'] },
+        { id: 'R6', name: 'Vilangudi — Arapalayam', color: '#ADDDFF', stops: ['S21', 'S22', 'S09', 'S10', 'S23'] },
+        { id: 'R7', name: 'Othakadai — Mattuthavani', color: '#FFD165', stops: ['S20', 'S31', 'S01', 'S19', 'S18'] },
+        { id: 'R8', name: 'Teppakulam — Viraganoor', color: '#4AE176', stops: ['S12', 'S29', 'S30'] },
+        { id: 'R9', name: 'Goripalayam — Bypass', color: '#ADDDFF', stops: ['S04', 'S09', 'S10', 'S23', 'S07'] },
+        { id: 'R10', name: 'Cross-City Rapid', color: '#FFD165', stops: ['S01', 'S04', 'S06', 'S07', 'S08'] }
+      ];
+
+      const OPERATORS = ['TNSTC Madurai', 'Vazhi Metro Shuttle', 'Pandian Express', 'Vaigai Transit'];
+
+      // Build 25 deterministic buses
+      const BUSES = Array.from({ length: 25 }, (_, i) => {
+        const route = ROUTES[i % ROUTES.length];
+        const isDelayed = (i === 4 || i === 13 || i === 21);
+        return {
+          id: `VZ-${String(i + 1).padStart(2, '0')}`,
+          routeId: route.id,
+          operator: OPERATORS[i % OPERATORS.length],
+          category: i % 5 === 0 ? 'Low-Floor EV' : 'City Express',
+          phase: (i * 0.137) % 1, // deterministic offset
+          speedFactor: isDelayed ? 0.55 : (0.85 + (i % 4) * 0.12),
+          status: isDelayed ? 'DELAYED' : 'ACTIVE',
+          occupancy: 14 + ((i * 7) % 34),
+          capacity: 50,
+          x: 0.5, y: 0.5, heading: 0,
+          nextStop: route.stops[1],
+          prevStop: route.stops[0],
+          progress: 0
+        };
+      });
+
+      const stopMap = Object.fromEntries(STOPS.map(s => [s.id, s]));
+      const routeMap = Object.fromEntries(ROUTES.map(r => [r.id, r]));
+
+      let selectedBusId = 'VZ-01';
+      let highlightedRouteId = 'R1';
+      let filterMode = 'all';
+      let activeJourney = null;
+      let lastSpokenText = '';
+
+      // Deterministic position update from wall clock (consistent across page refreshes)
+      function updateSimulation() {
+        const simStateRaw = safeStorage.get('vazhi_sim_state');
+        let simOverrides = { paused: false, speedMultiplier: 1, delayedIds: [], breakdownIds: [] };
+        if (simStateRaw) {
+          try { simOverrides = Object.assign(simOverrides, JSON.parse(simStateRaw)); } catch (e) {}
+        }
+
+        const nowSec = (Date.now() / 1000) * (simOverrides.paused ? 0 : simOverrides.speedMultiplier);
+        const cycleDuration = 95; // seconds per full route loop
+
+        let activeCount = 0;
+        BUSES.forEach((bus, idx) => {
+          if (simOverrides.breakdownIds && simOverrides.breakdownIds.includes(bus.id)) {
+            bus.status = 'BREAKDOWN';
+          } else if (simOverrides.delayedIds && simOverrides.delayedIds.includes(bus.id)) {
+            bus.status = 'DELAYED';
+          } else {
+            bus.status = (idx === 4 || idx === 13 || idx === 21) ? 'DELAYED' : 'ACTIVE';
+          }
+
+          if (bus.status !== 'BREAKDOWN') activeCount++;
+
+          const route = routeMap[bus.routeId];
+          const pts = route.stops;
+          const totalSegs = pts.length - 1;
+          const t = bus.status === 'BREAKDOWN'
+            ? bus.phase
+            : ((nowSec / cycleDuration) * bus.speedFactor + bus.phase) % 1;
+
+          const scaled = t * totalSegs;
+          const segIdx = Math.min(Math.floor(scaled), totalSegs - 1);
+          const segFrac = scaled - segIdx;
+
+          const a = stopMap[pts[segIdx]];
+          const b = stopMap[pts[segIdx + 1]];
+
+          bus.x = a.x + (b.x - a.x) * segFrac;
+          bus.y = a.y + (b.y - a.y) * segFrac;
+          bus.heading = Math.atan2(b.y - a.y, b.x - a.x);
+          bus.prevStop = a.name;
+          bus.nextStop = b.name;
+          bus.progress = t;
+          bus.speedKmh = bus.status === 'BREAKDOWN' ? 0 : Math.round(28 * bus.speedFactor + (Math.sin(nowSec + idx) * 4));
+        });
+
+        document.getElementById('active-bus-count').textContent = `${activeCount}/${BUSES.length}`;
+        const d = new Date();
+        document.getElementById('sim-clock').textContent = d.toTimeString().slice(0, 8);
+
+        updateInspector();
+        if (activeJourney) updateLiveJourney();
+      }
+
+      // ==========================================
+      // 2. CANVAS 2D/3D INTERACTIVE CITY MAP
+      // ==========================================
+      const canvas = document.getElementById('city-map-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width * (window.devicePixelRatio || 1);
+        canvas.height = rect.height * (window.devicePixelRatio || 1);
+        ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function drawMap() {
+        const w = canvas.width / (window.devicePixelRatio || 1);
+        const h = canvas.height / (window.devicePixelRatio || 1);
+        ctx.clearRect(0, 0, w, h);
+
+        // Tactical Grid
+        ctx.strokeStyle = 'rgba(79, 70, 51, 0.22)';
+        ctx.lineWidth = 1;
+        const step = 48;
+        for (let gx = 0; gx < w; gx += step) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+        }
+        for (let gy = 0; gy < h; gy += step) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+        }
+
+        // Vaigai River stylized corridor
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.42);
+        ctx.bezierCurveTo(w * 0.35, h * 0.38, w * 0.65, h * 0.48, w, h * 0.44);
+        ctx.strokeStyle = 'rgba(173, 221, 255, 0.14)';
+        ctx.lineWidth = 18;
+        ctx.stroke();
+
+        // Draw Routes
+        ROUTES.forEach(r => {
+          const isHighlighted = r.id === highlightedRouteId;
+          ctx.beginPath();
+          r.stops.forEach((sid, i) => {
+            const s = stopMap[sid];
+            const px = s.x * w, py = s.y * h;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.strokeStyle = isHighlighted ? '#FFD165' : 'rgba(155, 143, 121, 0.25)';
+          ctx.lineWidth = isHighlighted ? 3.5 : 1.5;
+          ctx.stroke();
+        });
+
+        // Draw 32 Stops
+        STOPS.forEach(s => {
+          const px = s.x * w, py = s.y * h;
+          ctx.beginPath();
+          ctx.arc(px, py, s.hub ? 5 : 3, 0, Math.PI * 2);
+          ctx.fillStyle = s.hub ? '#FFD165' : '#9B8F79';
+          ctx.fill();
+          if (s.hub) {
+            ctx.font = '500 11px "IBM Plex Mono", monospace';
+            ctx.fillStyle = '#E8E1DD';
+            ctx.fillText(s.name, px + 8, py + 4);
+          }
+        });
+
+        // Draw 25 Buses
+        BUSES.forEach(b => {
+          if (filterMode === 'delayed' && b.status === 'ACTIVE') return;
+          const px = b.x * w, py = b.y * h;
+          const isSel = b.id === selectedBusId;
+
+          if (isSel) {
+            ctx.beginPath();
+            ctx.arc(px, py, 14, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(255, 209, 101, 0.65)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(b.heading);
+          ctx.beginPath();
+          ctx.moveTo(8, 0);
+          ctx.lineTo(-6, -5);
+          ctx.lineTo(-4, 0);
+          ctx.lineTo(-6, 5);
+          ctx.closePath();
+          ctx.fillStyle = b.status === 'BREAKDOWN' ? '#FFB4AB' : (b.status === 'DELAYED' ? '#EAB308' : '#4AE176');
+          ctx.fill();
+          ctx.restore();
+
+          if (isSel) {
+            ctx.font = '600 11px "IBM Plex Mono", monospace';
+            ctx.fillStyle = '#FFD165';
+            ctx.fillText(b.id, px + 12, py - 8);
+          }
+        });
+      }
+
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const cx = (e.clientX - rect.left) / rect.width;
+        const cy = (e.clientY - rect.top) / rect.height;
+        let closest = null, bestDist = 0.03;
+        BUSES.forEach(b => {
+          const d = Math.hypot(b.x - cx, b.y - cy);
+          if (d < bestDist) { bestDist = d; closest = b; }
+        });
+        if (closest) {
+          selectedBusId = closest.id;
+          highlightedRouteId = closest.routeId;
+          updateInspector();
+        }
+      });
+
+      function updateInspector() {
+        const b = BUSES.find(x => x.id === selectedBusId) || BUSES[0];
+        document.getElementById('insp-title').textContent = `${b.id} · Route ${b.routeId}`;
+        document.getElementById('insp-operator').textContent = b.operator;
+        document.getElementById('insp-speed').textContent = `${b.speedKmh || 0} km/h`;
+        document.getElementById('insp-next').textContent = b.nextStop;
+        document.getElementById('insp-occ').textContent = `${b.occupancy} / ${b.capacity}`;
+        const st = document.getElementById('insp-status');
+        st.textContent = b.status;
+        st.className = b.status === 'ACTIVE'
+          ? 'px-gutter-sm py-0.5 rounded-sm bg-secondary/20 text-secondary border border-secondary/40 font-mono text-label-sm'
+          : 'px-gutter-sm py-0.5 rounded-sm bg-error-container text-on-error-container border border-error/40 font-mono text-label-sm';
+      }
+
+      // ==========================================
+      // 3. JOURNEY PLANNER (BACKEND-STYLE QUERY)
+      // ==========================================
+      const originSel = document.getElementById('select-origin');
+      const destSel = document.getElementById('select-dest');
+      STOPS.forEach(s => {
+        originSel.add(new Option(s.name, s.id));
+        destSel.add(new Option(s.name, s.id));
+      });
+      originSel.value = 'S01'; // Mattuthavani
+      destSel.value = 'S06';   // Periyar
+
+      function findJourneyRecommendation(fromId, toId) {
+        // Find route connecting fromId -> toId in forward direction
+        let matchingRoute = ROUTES.find(r => {
+          const i1 = r.stops.indexOf(fromId);
+          const i2 = r.stops.indexOf(toId);
+          return i1 !== -1 && i2 !== -1 && i1 < i2;
+        });
+        let transfers = 0;
+        if (!matchingRoute) {
+          matchingRoute = ROUTES.find(r => r.stops.includes(fromId)) || ROUTES[0];
+          transfers = 1;
+        }
+        const candidates = BUSES.filter(b => b.routeId === matchingRoute.id && b.status !== 'BREAKDOWN');
+        const bestBus = candidates[0] || BUSES[0];
+
+        const fromStop = stopMap[fromId];
+        const toStop = stopMap[toId];
+        const distToBoard = Math.hypot(bestBus.x - fromStop.x, bestBus.y - fromStop.y);
+        const etaMin = Math.max(1, Math.round(distToBoard * 28));
+        const stopCount = Math.max(2, Math.abs(matchingRoute.stops.indexOf(toId) - matchingRoute.stops.indexOf(fromId)) || 5);
+        const travelMin = stopCount * 3 + (transfers * 5);
+
+        selectedBusId = bestBus.id;
+        highlightedRouteId = matchingRoute.id;
+
+        document.getElementById('rec-bus-title').textContent = `Bus ${bestBus.id} · Route ${matchingRoute.id}`;
+        document.getElementById('rec-eta-badge').textContent = `ETA ${etaMin}m`;
+        document.getElementById('rec-boarding').textContent = fromStop.name;
+        document.getElementById('rec-stops').textContent = `${stopCount} stops`;
+        document.getElementById('rec-travel-time').textContent = `${travelMin} min`;
+        document.getElementById('rec-instruction').textContent =
+          `Simulated Bus ${bestBus.id} (${bestBus.operator}) is ${etaMin} min from ${fromStop.name}, heading toward ${toStop.name} (${transfers === 0 ? 'direct' : '1 transfer via Goripalayam'}).`;
+
+        return { bestBus, matchingRoute, fromStop, toStop, etaMin, travelMin };
+      }
+
+      document.getElementById('journey-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        findJourneyRecommendation(originSel.value, destSel.value);
+      });
+
+      document.querySelectorAll('.quick-route-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const fromS = STOPS.find(s => s.name === btn.dataset.from);
+          const toS = STOPS.find(s => s.name === btn.dataset.to);
+          if (fromS && toS) {
+            originSel.value = fromS.id;
+            destSel.value = toS.id;
+            const res = findJourneyRecommendation(fromS.id, toS.id);
+            speakResponse(`Take simulated bus ${res.bestBus.id} from ${res.fromStop.name} to ${res.toStop.name}. Arriving in ${res.etaMin} minutes.`);
+          }
+        });
+      });
+
+      document.getElementById('btn-start-journey').addEventListener('click', () => {
+        activeJourney = { busId: selectedBusId, start: Date.now() };
+        document.getElementById('live-journey-panel').classList.remove('hidden');
+        document.getElementById('live-journey-panel').classList.add('flex');
+        speakResponse(`Live journey started on simulated bus ${selectedBusId}. I will announce your approaching stops.`);
+      });
+
+      document.getElementById('btn-cancel-journey').addEventListener('click', () => {
+        activeJourney = null;
+        document.getElementById('live-journey-panel').classList.add('hidden');
+        document.getElementById('live-journey-panel').classList.remove('flex');
+      });
+
+      function updateLiveJourney() {
+        const b = BUSES.find(x => x.id === activeJourney.busId) || BUSES[0];
+        const pct = Math.min(99, Math.max(8, Math.round(b.progress * 100)));
+        document.getElementById('live-progress-pct').textContent = `${pct}%`;
+        document.getElementById('live-progress-bar').style.width = `${pct}%`;
+        document.getElementById('live-next-stop').textContent = `Next: ${b.nextStop}`;
+      }
+
+      // ==========================================
+      // 4. VAZHI VOICE INTELLIGENCE CORE
+      // ==========================================
+      const voiceStateLabel = document.getElementById('voice-state-label');
+      const pulseRing = document.getElementById('voice-pulse-ring');
+      const historyEl = document.getElementById('voice-history');
+
+      function appendLog(sender, text) {
+        const div = document.createElement('div');
+        div.className = sender === 'YOU'
+          ? 'p-gutter-sm rounded-sm bg-surface-container-highest border border-outline-variant text-on-surface'
+          : 'p-gutter-sm rounded-sm bg-surface-container border border-primary/40 text-on-surface-variant';
+        div.innerHTML = `<span class="block font-mono text-label-sm ${sender === 'YOU' ? 'text-secondary' : 'text-primary'} mb-0.5">${sender}</span>${text}`;
+        historyEl.appendChild(div);
+        historyEl.scrollTop = historyEl.scrollHeight;
+      }
+
+      function speakResponse(text) {
+        lastSpokenText = text;
+        voiceStateLabel.textContent = 'VAZHI SPEAKING...';
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.rate = parseFloat(document.getElementById('voice-speed').value || '1');
+            const lang = document.getElementById('voice-lang').value;
+            utter.lang = lang === 'tanglish' ? 'en-IN' : lang;
+            utter.onend = () => { voiceStateLabel.textContent = 'VAZHI VOICE READY'; };
+            window.speechSynthesis.speak(utter);
+          } catch (e) {
+            setTimeout(() => { voiceStateLabel.textContent = 'VAZHI VOICE READY'; }, 1500);
+          }
+        } else {
+          setTimeout(() => { voiceStateLabel.textContent = 'VAZHI VOICE READY'; }, 1500);
+        }
+      }
+
+      function handleVoiceQuery(raw) {
+        const q = raw.trim();
+        if (!q) return;
+        appendLog('YOU', q);
+        const lower = q.toLowerCase();
+
+        let reply = '';
+        // Check Tanglish / English route query
+        const matchedStops = STOPS.filter(s => lower.includes(s.name.toLowerCase()));
+        if (matchedStops.length >= 2 || (lower.includes('mattuthavani') && lower.includes('periyar'))) {
+          const s1 = matchedStops[0] || stopMap['S01'];
+          const s2 = matchedStops[1] || stopMap['S06'];
+          originSel.value = s1.id;
+          destSel.value = s2.id;
+          const res = findJourneyRecommendation(s1.id, s2.id);
+          const lang = document.getElementById('voice-lang').value;
+          reply = lang === 'tanglish'
+            ? `Vanakkam! ${res.fromStop.name} lendhu ${res.toStop.name} poga simulated Bus ${res.bestBus.id} (Route ${res.matchingRoute.id}) edunga. ${res.etaMin} nimishathula varum.`
+            : `Take simulated Bus ${res.bestBus.id} on Route ${res.matchingRoute.id} from ${res.fromStop.name} to ${res.toStop.name}. Estimated arrival is ${res.etaMin} minutes.`;
+        } else if (lower.includes('how many') || lower.includes('running')) {
+          const active = BUSES.filter(b => b.status !== 'BREAKDOWN').length;
+          reply = `There are currently ${active} simulated buses operating across 10 routes in Madurai.`;
+        } else if (lower.includes('delayed')) {
+          const delayed = BUSES.filter(b => b.status === 'DELAYED');
+          filterMode = 'delayed';
+          reply = delayed.length
+            ? `${delayed.length} simulated vehicles are delayed: ${delayed.map(b => b.id).join(', ')}. Map filtered to delayed fleet.`
+            : 'All 25 simulated vehicles are currently running on schedule.';
+        } else if (lower.includes('stop speaking')) {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          voiceStateLabel.textContent = 'VAZHI VOICE READY';
+          return;
+        } else {
+          reply = `I heard "${q}". Showing live simulated telemetry for ${selectedBusId} approaching ${stopMap['S04'].name}.`;
+        }
+
+        appendLog('VAZHI AI', reply);
+        speakResponse(reply);
+      }
+
+      document.getElementById('voice-text-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('voice-text-input');
+        handleVoiceQuery(inp.value);
+        inp.value = '';
+      });
+
+      document.querySelectorAll('.voice-chip').forEach(chip => {
+        chip.addEventListener('click', () => handleVoiceQuery(chip.textContent.replace(/^"|"$/g, '')));
+      });
+
+      document.getElementById('btn-stop-speech').addEventListener('click', () => {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        voiceStateLabel.textContent = 'VAZHI VOICE READY';
+      });
+      document.getElementById('btn-repeat-speech').addEventListener('click', () => {
+        if (lastSpokenText) speakResponse(lastSpokenText);
+      });
+      document.getElementById('btn-speak-rec').addEventListener('click', () => {
+        speakResponse(document.getElementById('rec-instruction').textContent);
+      });
+      document.getElementById('btn-clear-chat').addEventListener('click', () => {
+        historyEl.innerHTML = '';
+      });
+
+      // Speech Recognition with honest fallback
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        document.getElementById('voice-cap-badge').textContent = 'TEXT FALLBACK (NO MIC API)';
+      }
+      document.getElementById('btn-voice-orb').addEventListener('click', () => {
+        if (SpeechRec) {
+          try {
+            const rec = new SpeechRec();
+            rec.lang = 'en-IN';
+            voiceStateLabel.textContent = 'LISTENING...';
+            pulseRing.classList.remove('hidden');
+            rec.onresult = (ev) => {
+              pulseRing.classList.add('hidden');
+              handleVoiceQuery(ev.results[0][0].transcript);
+            };
+            rec.onerror = () => {
+              pulseRing.classList.add('hidden');
+              voiceStateLabel.textContent = 'VAZHI VOICE READY';
+            };
+            rec.start();
+          } catch (e) {
+            handleVoiceQuery('Mattuthavani lendhu Periyar epdi porathu?');
+          }
+        } else {
+          handleVoiceQuery('Mattuthavani lendhu Periyar epdi porathu?');
+        }
+      });
+
+      // Map Filter & 3D Tilt & Reduced Motion
+      document.getElementById('filter-all').addEventListener('click', () => { filterMode = 'all'; });
+      document.getElementById('filter-delayed').addEventListener('click', () => { filterMode = 'delayed'; });
+
+      document.getElementById('btn-toggle-3d').addEventListener('click', (e) => {
+        const vp = document.getElementById('map-viewport');
+        const active = vp.classList.toggle('map-3d-tilt');
+        e.target.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      document.getElementById('btn-toggle-motion').addEventListener('click', () => {
+        document.getElementById('app-root').classList.toggle('reduced-motion');
+      });
+
+      // Animate waveform subtly when speaking
+      setInterval(() => {
+        const bars = document.querySelectorAll('#waveform-bars span');
+        const speaking = voiceStateLabel.textContent.includes('SPEAKING') || voiceStateLabel.textContent.includes('LISTENING');
+        bars.forEach((bar, idx) => {
+          const hPx = speaking ? (6 + Math.floor(Math.random() * 12)) : (4 + (idx % 3) * 3);
+          bar.style.height = `${hPx}px`;
+        });
+      }, 140);
+
+      // Run simulation loop
+      findJourneyRecommendation('S01', 'S06');
+      function loop() {
+        updateSimulation();
+        drawMap();
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+  </script>
+
+
+</body></html>

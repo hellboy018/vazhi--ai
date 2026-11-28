@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VAZHIAI — Driver Experience</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0d49a5cc763f112c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD165',
+        'on-primary': '#3F2E00',
+        'primary-container': '#EAB308',
+        'on-primary-container': '#604700',
+        'secondary': '#4AE176',
+        'on-secondary': '#003915',
+        'secondary-container': '#00B954',
+        'on-secondary-container': '#004119',
+        'tertiary': '#ADDDFF',
+        'on-tertiary': '#00344C',
+        'tertiary-container': '#60C5FF',
+        'on-tertiary-container': '#005072',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#151311',
+        'on-background': '#E8E1DD',
+        'surface': '#151311',
+        'surface-dim': '#151311',
+        'surface-bright': '#3C3936',
+        'surface-container-lowest': '#100E0C',
+        'surface-container-low': '#1D1B19',
+        'surface-container': '#221F1D',
+        'surface-container-high': '#2C2927',
+        'surface-container-highest': '#373432',
+        'on-surface': '#E8E1DD',
+        'surface-variant': '#4F4633',
+        'on-surface-variant': '#D3C5AC',
+        'outline': '#9B8F79',
+        'outline-variant': '#4F4633',
+        'inverse-surface': '#E8E1DD',
+        'inverse-on-surface': '#33302D',
+        'inverse-primary': '#785A00',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface-container-lowest border-x border-outline-variant flex flex-col">
+
+    <!-- MOBILE DRIVER HEADER -->
+    <header class="bg-surface-container-low border-b border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="font-headline text-title-md text-on-surface">VAZHIAI DRIVER</span>
+            <span class="px-1.5 py-0.5 rounded-sm bg-surface-container-high border border-secondary/40 text-secondary font-mono text-label-sm">SIMULATED</span>
+          </div>
+          <p id="drv-shift-id" class="font-mono text-label-sm text-outline">SHIFT #MDU-402 · TNSTC</p>
+        </div>
+      </div>
+
+      <a href="../passenger-home/PassengerHome.html" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant hover:border-primary font-mono text-label-sm text-on-surface-variant">
+        PASSENGER
+      </a>
+    </header>
+
+    <!-- MAIN MOBILE CONSOLE -->
+    <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- SAFETY NOTICE -->
+      <div class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container border border-outline-variant flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">shield</span>
+        <p class="font-body text-body-md text-on-surface-variant">Use hands-free Vazhi Voice while the vehicle is in motion.</p>
+      </div>
+
+      <!-- ASSIGNED VEHICLE TELEMETRY -->
+      <section aria-label="Active Assignment" class="rounded bg-surface-container-low border border-primary/50 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between">
+          <div>
+            <span class="font-mono text-label-sm text-primary">ASSIGNED VEHICLE · DEMO</span>
+            <h1 id="drv-vehicle-title" class="font-headline text-display-lg-mobile text-on-surface mt-0.5">VZ-01 · R1</h1>
+            <p id="drv-route-name" class="font-body text-body-md text-on-surface-variant">Mattuthavani → Periyar Express</p>
+          </div>
+          <span id="drv-status-pill" class="px-gutter-sm py-1 rounded-sm bg-secondary text-on-secondary font-mono text-label-sm">ACTIVE</span>
+        </div>
+
+        <!-- Next Stop Focal Box -->
+        <div class="p-gutter-md rounded-sm bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
+          <div>
+            <span class="block font-mono text-label-sm text-outline">NEXT STOP</span>
+            <span id="drv-next-stop" class="font-headline text-headline-md text-on-surface">Goripalayam</span>
+          </div>
+          <div class="text-right">
+            <span class="block font-mono text-label-sm text-outline">DIST / ETA</span>
+            <span id="drv-eta" class="font-mono text-title-lg text-primary tabular-nums">1.1 km · 3m</span>
+          </div>
+        </div>
+
+        <!-- Route Progress Bar -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-mono text-label-sm text-outline">CORRIDOR PROGRESS</span>
+            <span id="drv-progress-pct" class="font-mono text-label-sm text-secondary tabular-nums">42%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+            <div id="drv-progress-bar" class="h-full bg-secondary" style="width: 42%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PASSENGER OCCUPANCY & DWELL CONTROLS -->
+      <section aria-label="Occupancy Controls" class="rounded bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="font-mono text-label-sm text-outline">PASSENGER OCCUPANCY</span>
+            <div class="flex items-baseline gap-gutter-xs mt-0.5">
+              <span id="drv-occ-count" class="font-mono text-headline-lg text-on-surface tabular-nums">28</span>
+              <span class="font-mono text-body-md text-outline">/ 50 SEATS</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="btn-alight" type="button" aria-label="Passenger alighted" class="w-12 h-12 rounded-sm bg-surface-container border border-outline-variant hover:border-primary font-mono text-title-lg text-on-surface active:scale-95">-</button>
+            <button id="btn-board" type="button" aria-label="Passenger boarded" class="w-12 h-12 rounded-sm bg-primary text-on-primary hover:bg-primary-container font-mono text-title-lg active:scale-95">+</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <button id="btn-toggle-dwell" type="button" class="py-gutter-md rounded-sm bg-surface-container border border-outline-variant hover:border-primary font-body text-label-lg text-on-surface">
+            Dwell at Stop
+          </button>
+          <button id="btn-report-delay" type="button" class="py-gutter-md rounded-sm bg-surface-container border border-outline-variant hover:border-primary font-body text-label-lg text-primary">
+            Report +5m Delay
+          </button>
+        </div>
+      </section>
+
+      <!-- DRIVER VOICE ASSISTANT (HANDS-FREE) -->
+      <section aria-label="Driver Voice Assistant" class="rounded bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-label-sm text-primary">VAZHI DRIVER VOICE</span>
+          <span id="drv-voice-status" class="font-mono text-label-sm text-outline">READY</span>
+        </div>
+        <button id="btn-drv-voice" type="button" class="w-full py-gutter-lg rounded-sm bg-primary text-on-primary hover:bg-primary-container flex items-center justify-center gap-gutter-sm font-headline text-title-lg active:scale-[0.98] transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mic</span>
+          <span>Tap to Speak to Vazhi</span>
+        </button>
+        <div class="grid grid-cols-2 gap-gutter-xs">
+          <button type="button" class="drv-voice-chip py-gutter-sm px-gutter-sm rounded-sm bg-surface-container border border-outline-variant font-mono text-label-sm text-on-surface-variant">&#34;Next stop?&#34;</button>
+          <button type="button" class="drv-voice-chip py-gutter-sm px-gutter-sm rounded-sm bg-surface-container border border-outline-variant font-mono text-label-sm text-on-surface-variant">&#34;Control room&#34;</button>
+        </div>
+        <p id="drv-voice-reply" class="font-body text-body-md text-on-surface-variant bg-surface-container-lowest p-gutter-sm rounded-sm border border-outline-variant">
+          Next stop is Goripalayam in 3 minutes. Corridor is clear.
+        </p>
+      </section>
+
+      <!-- DEMO VEHICLE REGISTRATION & INCIDENT -->
+      <section aria-label="Registration and Incidents" class="rounded bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-title-md text-on-surface">Demo Vehicle &amp; Incident Control</h2>
+        <form id="drv-reg-form" class="flex flex-col gap-gutter-sm">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <span class="font-mono text-label-sm text-outline">OPERATOR</span>
+              <select id="drv-operator" class="rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface">
+                <option>TNSTC (Govt)</option>
+                <option>Pandian Express</option>
+                <option>Vazhi Metro</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-mono text-label-sm text-outline">VEHICLE ID</span>
+              <input id="drv-reg-id" type="text" value="VZ-01" class="rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md text-on-surface">
+            </label>
+          </div>
+          <button type="submit" class="w-full py-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant hover:border-primary font-body text-label-lg text-on-surface">
+            Sync Demo Vehicle to Simulation
+          </button>
+        </form>
+
+        <button id="btn-breakdown" type="button" class="w-full py-gutter-sm rounded-sm bg-error-container text-on-error-container border border-error/40 hover:bg-error hover:text-on-error font-body text-label-lg transition-colors duration-state-change">
+          Report Breakdown (Requires Confirm)
+        </button>
+
+        <!-- Explicit Confirmation Bar -->
+        <div id="breakdown-confirm" class="hidden p-gutter-sm rounded-sm bg-surface-container-lowest border border-error flex items-center justify-between gap-gutter-sm">
+          <span class="font-body text-body-md text-error">Confirm simulated breakdown?</span>
+          <div class="flex gap-gutter-xs">
+            <button id="btn-confirm-yes" type="button" class="px-gutter-sm py-1 rounded-sm bg-error text-on-error font-mono text-label-sm">CONFIRM</button>
+            <button id="btn-confirm-no" type="button" class="px-gutter-sm py-1 rounded-sm bg-surface-container text-on-surface font-mono text-label-sm">CANCEL</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM PORTAL LINK -->
+    <footer class="bg-surface-container-low border-t border-outline-variant px-gutter-lg py-gutter-sm flex items-center justify-between">
+      <span class="font-mono text-label-sm text-outline">CONNECTED TO VAZHIAI CORE</span>
+      <a href="../command-center/CommandCenter.html" class="font-mono text-label-sm text-primary hover:underline">COMMAND CENTER →</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const safeStorage = {
+        get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+        set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+      };
+
+      const ROUTE_STOPS = ['Mattuthavani', 'KK Nagar', 'Anna Nagar', 'Goripalayam', 'Simmakkal', 'Periyar'];
+      let occupancy = 28;
+      let dwelling = false;
+      let vehicleId = 'VZ-01';
+
+      function getSimOverrides() {
+        const raw = safeStorage.get('vazhi_sim_state');
+        let st = { paused: false, speedMultiplier: 1, delayedIds: [], breakdownIds: [] };
+        if (raw) { try { st = Object.assign(st, JSON.parse(raw)); } catch (e) {} }
+        return st;
+      }
+
+      function saveSimOverrides(st) {
+        safeStorage.set('vazhi_sim_state', JSON.stringify(st));
+      }
+
+      function tickDriver() {
+        const st = getSimOverrides();
+        const nowSec = (Date.now() / 1000) * (st.paused ? 0 : st.speedMultiplier);
+        const t = ((nowSec / 95) + 0.1) % 1;
+        const idx = Math.min(ROUTE_STOPS.length - 2, Math.floor(t * (ROUTE_STOPS.length - 1)));
+        const nextStop = ROUTE_STOPS[idx + 1];
+        const pct = Math.round(t * 100);
+
+        document.getElementById('drv-next-stop').textContent = nextStop;
+        document.getElementById('drv-progress-pct').textContent = `${pct}%`;
+        document.getElementById('drv-progress-bar').style.width = `${pct}%`;
+        const km = (0.4 + (1 - (t * (ROUTE_STOPS.length - 1) - idx)) * 1.4).toFixed(1);
+        document.getElementById('drv-eta').textContent = `${km} km · ${Math.max(1, Math.round(km * 2.5))}m`;
+
+        const pill = document.getElementById('drv-status-pill');
+        if (st.breakdownIds.includes(vehicleId)) {
+          pill.textContent = 'BREAKDOWN';
+          pill.className = 'px-gutter-sm py-1 rounded-sm bg-error text-on-error font-mono text-label-sm';
+        } else if (st.delayedIds.includes(vehicleId)) {
+          pill.textContent = 'DELAYED';
+          pill.className = 'px-gutter-sm py-1 rounded-sm bg-primary text-on-primary font-mono text-label-sm';
+        } else if (dwelling) {
+          pill.textContent = 'DWELLING';
+          pill.className = 'px-gutter-sm py-1 rounded-sm bg-tertiary text-on-tertiary font-mono text-label-sm';
+        } else {
+          pill.textContent = 'ACTIVE';
+          pill.className = 'px-gutter-sm py-1 rounded-sm bg-secondary text-on-secondary font-mono text-label-sm';
+        }
+      }
+
+      document.getElementById('btn-board').addEventListener('click', () => {
+        occupancy = Math.min(50, occupancy + 1);
+        document.getElementById('drv-occ-count').textContent = occupancy;
+      });
+      document.getElementById('btn-alight').addEventListener('click', () => {
+        occupancy = Math.max(0, occupancy - 1);
+        document.getElementById('drv-occ-count').textContent = occupancy;
+      });
+      document.getElementById('btn-toggle-dwell').addEventListener('click', (e) => {
+        dwelling = !dwelling;
+        e.target.textContent = dwelling ? 'Resume Route' : 'Dwell at Stop';
+        tickDriver();
+      });
+      document.getElementById('btn-report-delay').addEventListener('click', () => {
+        const st = getSimOverrides();
+        if (!st.delayedIds.includes(vehicleId)) st.delayedIds.push(vehicleId);
+        saveSimOverrides(st);
+        document.getElementById('drv-voice-reply').textContent = `Simulated delay logged for ${vehicleId} and broadcast to Command Center.`;
+        tickDriver();
+      });
+
+      document.getElementById('btn-breakdown').addEventListener('click', () => {
+        document.getElementById('breakdown-confirm').classList.remove('hidden');
+      });
+      document.getElementById('btn-confirm-no').addEventListener('click', () => {
+        document.getElementById('breakdown-confirm').classList.add('hidden');
+      });
+      document.getElementById('btn-confirm-yes').addEventListener('click', () => {
+        const st = getSimOverrides();
+        if (!st.breakdownIds.includes(vehicleId)) st.breakdownIds.push(vehicleId);
+        saveSimOverrides(st);
+        document.getElementById('breakdown-confirm').classList.add('hidden');
+        document.getElementById('drv-voice-reply').textContent = `BREAKDOWN reported for ${vehicleId}. Authority Command Center alerted.`;
+        tickDriver();
+      });
+
+      document.getElementById('drv-reg-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        vehicleId = document.getElementById('drv-reg-id').value.trim() || 'VZ-01';
+        const op = document.getElementById('drv-operator').value;
+        document.getElementById('drv-vehicle-title').textContent = `${vehicleId} · R1`;
+        document.getElementById('drv-shift-id').textContent = `SHIFT #MDU-402 · ${op}`;
+        document.getElementById('drv-voice-reply').textContent = `Demo vehicle ${vehicleId} (${op}) synced to simulation.`;
+      });
+
+      function speakDriver(msg) {
+        document.getElementById('drv-voice-reply').textContent = msg;
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(new SpeechSynthesisUtterance(msg));
+          } catch (e) {}
+        }
+      }
+
+      document.querySelectorAll('.drv-voice-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = btn.textContent.toLowerCase();
+          if (q.includes('next stop')) {
+            speakDriver(`Next stop is ${document.getElementById('drv-next-stop').textContent}.`);
+          } else {
+            speakDriver(`Control room notified of status for simulated vehicle ${vehicleId}.`);
+          }
+        });
+      });
+      document.getElementById('btn-drv-voice').addEventListener('click', () => {
+        speakDriver(`Next stop is ${document.getElementById('drv-next-stop').textContent}, ${occupancy} passengers aboard.`);
+      });
+
+      setInterval(tickDriver, 500);
+      tickDriver();
+    })();
+  </script>
+
+
+</body></html>

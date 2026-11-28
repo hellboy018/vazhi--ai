@@ -1,0 +1,516 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VAZHIAI — Authority Command Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0d49a5cc763f112c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD165',
+        'on-primary': '#3F2E00',
+        'primary-container': '#EAB308',
+        'on-primary-container': '#604700',
+        'secondary': '#4AE176',
+        'on-secondary': '#003915',
+        'secondary-container': '#00B954',
+        'on-secondary-container': '#004119',
+        'tertiary': '#ADDDFF',
+        'on-tertiary': '#00344C',
+        'tertiary-container': '#60C5FF',
+        'on-tertiary-container': '#005072',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#151311',
+        'on-background': '#E8E1DD',
+        'surface': '#151311',
+        'surface-dim': '#151311',
+        'surface-bright': '#3C3936',
+        'surface-container-lowest': '#100E0C',
+        'surface-container-low': '#1D1B19',
+        'surface-container': '#221F1D',
+        'surface-container-high': '#2C2927',
+        'surface-container-highest': '#373432',
+        'on-surface': '#E8E1DD',
+        'surface-variant': '#4F4633',
+        'on-surface-variant': '#D3C5AC',
+        'outline': '#9B8F79',
+        'outline-variant': '#4F4633',
+        'inverse-surface': '#E8E1DD',
+        'inverse-on-surface': '#33302D',
+        'inverse-primary': '#785A00',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: #100E0C; }
+    ::-webkit-scrollbar-thumb { background: #4F4633; border-radius: 2px; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen w-full bg-surface-container-lowest flex flex-col">
+
+    <!-- COMMAND CENTER TOP BAR -->
+    <header class="bg-surface-container-low border-b border-outline-variant px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">radar</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-gutter-sm">
+            <h1 class="font-headline text-title-lg text-on-surface">VAZHIAI COMMAND CENTER</h1>
+            <span class="px-gutter-sm py-0.5 rounded-sm bg-surface-container-high border border-secondary/40 text-secondary font-mono text-label-sm">SIMULATION ENGINE</span>
+          </div>
+          <p class="font-mono text-label-sm text-outline">AUTHORITY OPERATIONS · MADURAI TRANSIT NETWORK</p>
+        </div>
+      </div>
+
+      <nav aria-label="Portal Navigation" class="flex items-center gap-gutter-sm">
+        <a href="../passenger-home/PassengerHome.html" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary font-body text-label-lg">Passenger World</a>
+        <a href="../driver-portal/DriverPortal.html" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary font-body text-label-lg">Driver Console</a>
+        <span class="px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-body text-label-lg">Command Center</span>
+      </nav>
+
+      <!-- SIMULATION ENGINE CONTROLS -->
+      <div class="flex items-center gap-gutter-sm">
+        <button id="btn-sim-pause" type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary hover:bg-primary-container font-mono text-label-sm">PAUSE SIM</button>
+        <select id="sim-speed" aria-label="Simulation Speed" class="rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs font-mono text-label-sm text-on-surface">
+          <option value="1">1x REALTIME</option>
+          <option value="2">2x FAST</option>
+          <option value="5">5x ACCEL</option>
+        </select>
+        <button id="btn-sim-reset" type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant hover:border-primary font-mono text-label-sm text-on-surface">RESET</button>
+      </div>
+    </header>
+
+    <!-- FLEET TELEMETRY STRIP -->
+    <section aria-label="Fleet KPIs" class="grid grid-cols-2 md:grid-cols-5 border-b border-outline-variant bg-surface-container-low">
+      <div class="p-gutter-lg border-r border-outline-variant">
+        <span class="block font-mono text-label-sm text-outline">TOTAL FLEET (SIM)</span>
+        <span id="kpi-total" class="font-mono text-headline-lg text-on-surface tabular-nums">25</span>
+      </div>
+      <div class="p-gutter-lg border-r border-outline-variant">
+        <span class="block font-mono text-label-sm text-outline">ACTIVE ON ROUTE</span>
+        <span id="kpi-active" class="font-mono text-headline-lg text-secondary tabular-nums">22</span>
+      </div>
+      <div class="p-gutter-lg border-r border-outline-variant">
+        <span class="block font-mono text-label-sm text-outline">DELAYED</span>
+        <span id="kpi-delayed" class="font-mono text-headline-lg text-primary tabular-nums">3</span>
+      </div>
+      <div class="p-gutter-lg border-r border-outline-variant">
+        <span class="block font-mono text-label-sm text-outline">INCIDENTS / DOWN</span>
+        <span id="kpi-incidents" class="font-mono text-headline-lg text-error tabular-nums">0</span>
+      </div>
+      <div class="p-gutter-lg">
+        <span class="block font-mono text-label-sm text-outline">AVG OCCUPANCY</span>
+        <span id="kpi-occ" class="font-mono text-headline-lg text-tertiary tabular-nums">58%</span>
+      </div>
+    </section>
+
+    <!-- MAIN OPERATIONS GRID -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg p-gutter-lg">
+
+      <!-- LEFT: LIVE OPERATIONS MAP + COMMAND INTERFACE -->
+      <section class="lg:col-span-7 flex flex-col gap-gutter-lg">
+        <div class="relative rounded bg-surface-container-low border border-outline-variant overflow-hidden min-h-[460px] flex-1">
+          <div class="absolute top-3 left-3 z-10 px-gutter-sm py-1 rounded-sm bg-surface-container-lowest/90 border border-outline-variant font-mono text-label-sm text-primary">
+            LIVE NETWORK TWIN · 10 ROUTES · 32 STOPS
+          </div>
+          <canvas id="cmd-map-canvas" class="w-full h-full block min-h-[460px]"></canvas>
+        </div>
+
+        <!-- OFFICIAL VOICE / TEXT COMMAND INTERFACE -->
+        <article class="rounded bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-label-sm text-primary">AUTHORITY COMMAND INTERFACE</span>
+            <span class="font-mono text-label-sm text-outline">QUERIES ACTUAL SIM STATE</span>
+          </div>
+          <form id="cmd-query-form" class="flex gap-gutter-sm">
+            <input id="cmd-query-input" type="text" placeholder="Try: &#34;Show all delayed buses&#34;, &#34;How many vehicles are operating?&#34;, &#34;Show buses on route 4&#34;" class="flex-1 rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0">
+            <button type="submit" class="px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary font-body text-label-lg">Execute</button>
+          </form>
+          <div id="cmd-query-output" class="p-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-md text-secondary">
+            System ready. 25 simulated vehicles streaming telemetry.
+          </div>
+        </article>
+      </section>
+
+      <!-- RIGHT: FLEET, ROUTES & INCIDENT MANAGEMENT -->
+      <section class="lg:col-span-5 flex flex-col gap-gutter-md">
+        <!-- Tabs -->
+        <div role="tablist" aria-label="Command Views" class="inline-flex rounded-sm bg-surface-container-low border border-outline-variant p-1 gap-1">
+          <button role="tab" id="tab-fleet" aria-selected="true" class="cmd-tab flex-1 py-gutter-xs rounded-sm bg-primary text-on-primary font-body text-label-lg">Fleet (25)</button>
+          <button role="tab" id="tab-incidents" aria-selected="false" class="cmd-tab flex-1 py-gutter-xs rounded-sm text-on-surface-variant font-body text-label-lg">Incidents</button>
+          <button role="tab" id="tab-routes" aria-selected="false" class="cmd-tab flex-1 py-gutter-xs rounded-sm text-on-surface-variant font-body text-label-lg">Routes (10)</button>
+        </div>
+
+        <!-- Panel: Fleet -->
+        <div id="panel-fleet" class="cmd-panel rounded bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm max-h-[560px] overflow-y-auto">
+          <div class="flex items-center justify-between pb-gutter-xs border-b border-outline-variant">
+            <span class="font-mono text-label-sm text-outline">CLICK VEHICLE TO SIMULATE DELAY / BREAKDOWN</span>
+          </div>
+          <div id="fleet-list" class="flex flex-col gap-gutter-xs">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Panel: Incidents -->
+        <div id="panel-incidents" class="cmd-panel hidden rounded bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm max-h-[560px] overflow-y-auto">
+          <span class="font-mono text-label-sm text-error">ACTIVE INCIDENTS &amp; DISRUPTIONS</span>
+          <div id="incident-list" class="flex flex-col gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Panel: Routes -->
+        <div id="panel-routes" class="cmd-panel hidden rounded bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm max-h-[560px] overflow-y-auto">
+          <span class="font-mono text-label-sm text-primary">CORRIDOR PERFORMANCE</span>
+          <div id="route-list" class="flex flex-col gap-gutter-xs">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const safeStorage = {
+        get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+        set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+      };
+
+      const STOPS = [
+        { id: 'S01', name: 'Mattuthavani', x: 0.78, y: 0.22 }, { id: 'S02', name: 'KK Nagar', x: 0.70, y: 0.30 },
+        { id: 'S03', name: 'Anna Nagar', x: 0.64, y: 0.36 }, { id: 'S04', name: 'Goripalayam', x: 0.52, y: 0.40 },
+        { id: 'S05', name: 'Simmakkal', x: 0.46, y: 0.48 }, { id: 'S06', name: 'Periyar', x: 0.42, y: 0.58 },
+        { id: 'S07', name: 'Palanganatham', x: 0.32, y: 0.68 }, { id: 'S08', name: 'Thiruparankundram', x: 0.22, y: 0.82 },
+        { id: 'S09', name: 'Arapalayam', x: 0.30, y: 0.44 }, { id: 'S10', name: 'Kalavasal', x: 0.24, y: 0.54 },
+        { id: 'S11', name: 'Ellis Nagar', x: 0.36, y: 0.60 }, { id: 'S12', name: 'Teppakulam', x: 0.66, y: 0.56 },
+        { id: 'S13', name: 'Munichalai', x: 0.56, y: 0.54 }, { id: 'S14', name: 'Nelpettai', x: 0.50, y: 0.50 },
+        { id: 'S15', name: 'Sellur', x: 0.44, y: 0.32 }, { id: 'S16', name: 'Bibikulam', x: 0.54, y: 0.26 },
+        { id: 'S17', name: 'Tallakulam', x: 0.56, y: 0.34 }, { id: 'S18', name: 'Alagar Kovil Rd', x: 0.60, y: 0.20 },
+        { id: 'S19', name: 'K.Pudur', x: 0.68, y: 0.18 }, { id: 'S20', name: 'Othakadai', x: 0.88, y: 0.14 },
+        { id: 'S21', name: 'Vilangudi', x: 0.26, y: 0.28 }, { id: 'S22', name: 'Fathima College', x: 0.34, y: 0.36 },
+        { id: 'S23', name: 'Bypass Road', x: 0.20, y: 0.62 }, { id: 'S24', name: 'Pasumalai', x: 0.26, y: 0.74 },
+        { id: 'S25', name: 'Thirunagar', x: 0.16, y: 0.88 }, { id: 'S26', name: 'Jaihindpuram', x: 0.40, y: 0.70 },
+        { id: 'S27', name: 'Villapuram', x: 0.48, y: 0.76 }, { id: 'S28', name: 'Avaniyapuram', x: 0.54, y: 0.86 },
+        { id: 'S29', name: 'Vandalur Gate', x: 0.74, y: 0.66 }, { id: 'S30', name: 'Viraganoor', x: 0.82, y: 0.60 },
+        { id: 'S31', name: 'Uthangudi', x: 0.84, y: 0.26 }, { id: 'S32', name: 'Iyer Bungalow', x: 0.58, y: 0.14 }
+      ];
+
+      const ROUTES = [
+        { id: 'R1', name: 'Mattuthavani — Periyar Express', stops: ['S01', 'S02', 'S03', 'S04', 'S05', 'S06'] },
+        { id: 'R2', name: 'Arapalayam — Thiruparankundram', stops: ['S09', 'S10', 'S11', 'S06', 'S07', 'S24', 'S08', 'S25'] },
+        { id: 'R3', name: 'Mattuthavani — Teppakulam Ring', stops: ['S01', 'S03', 'S12', 'S13', 'S14', 'S05', 'S04', 'S17', 'S01'] },
+        { id: 'R4', name: 'Periyar — Avaniyapuram', stops: ['S06', 'S26', 'S27', 'S28'] },
+        { id: 'R5', name: 'Sellur — Iyer Bungalow', stops: ['S06', 'S05', 'S15', 'S16', 'S18', 'S32'] },
+        { id: 'R6', name: 'Vilangudi — Arapalayam', stops: ['S21', 'S22', 'S09', 'S10', 'S23'] },
+        { id: 'R7', name: 'Othakadai — Mattuthavani', stops: ['S20', 'S31', 'S01', 'S19', 'S18'] },
+        { id: 'R8', name: 'Teppakulam — Viraganoor', stops: ['S12', 'S29', 'S30'] },
+        { id: 'R9', name: 'Goripalayam — Bypass', stops: ['S04', 'S09', 'S10', 'S23', 'S07'] },
+        { id: 'R10', name: 'Cross-City Rapid', stops: ['S01', 'S04', 'S06', 'S07', 'S08'] }
+      ];
+
+      const stopMap = Object.fromEntries(STOPS.map(s => [s.id, s]));
+      const routeMap = Object.fromEntries(ROUTES.map(r => [r.id, r]));
+
+      const BUSES = Array.from({ length: 25 }, (_, i) => {
+        const r = ROUTES[i % ROUTES.length];
+        return {
+          id: `VZ-${String(i + 1).padStart(2, '0')}`,
+          routeId: r.id,
+          phase: (i * 0.137) % 1,
+          speedFactor: (i === 4 || i === 13 || i === 21) ? 0.55 : (0.85 + (i % 4) * 0.12),
+          occupancy: 14 + ((i * 7) % 34),
+          status: (i === 4 || i === 13 || i === 21) ? 'DELAYED' : 'ACTIVE',
+          x: 0.5, y: 0.5, nextStop: ''
+        };
+      });
+
+      function getSimOverrides() {
+        const raw = safeStorage.get('vazhi_sim_state');
+        let st = { paused: false, speedMultiplier: 1, delayedIds: ['VZ-05', 'VZ-14', 'VZ-22'], breakdownIds: [] };
+        if (raw) { try { st = Object.assign(st, JSON.parse(raw)); } catch (e) {} }
+        return st;
+      }
+      function saveSimOverrides(st) {
+        safeStorage.set('vazhi_sim_state', JSON.stringify(st));
+      }
+
+      const canvas = document.getElementById('cmd-map-canvas');
+      const ctx = canvas.getContext('2d');
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width * (window.devicePixelRatio || 1);
+        canvas.height = rect.height * (window.devicePixelRatio || 1);
+        ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function tick() {
+        const st = getSimOverrides();
+        const nowSec = (Date.now() / 1000) * (st.paused ? 0 : st.speedMultiplier);
+
+        let active = 0, delayed = 0, down = 0, occSum = 0;
+        BUSES.forEach((b, idx) => {
+          if (st.breakdownIds.includes(b.id)) { b.status = 'BREAKDOWN'; down++; }
+          else if (st.delayedIds.includes(b.id)) { b.status = 'DELAYED'; delayed++; active++; }
+          else { b.status = 'ACTIVE'; active++; }
+
+          occSum += (b.occupancy / 50) * 100;
+          const pts = routeMap[b.routeId].stops;
+          const t = b.status === 'BREAKDOWN' ? b.phase : ((nowSec / 95) * b.speedFactor + b.phase) % 1;
+          const scaled = t * (pts.length - 1);
+          const si = Math.min(Math.floor(scaled), pts.length - 2);
+          const sf = scaled - si;
+          const a = stopMap[pts[si]], c = stopMap[pts[si + 1]];
+          b.x = a.x + (c.x - a.x) * sf;
+          b.y = a.y + (c.y - a.y) * sf;
+          b.nextStop = c.name;
+        });
+
+        document.getElementById('kpi-active').textContent = active;
+        document.getElementById('kpi-delayed').textContent = delayed;
+        document.getElementById('kpi-incidents').textContent = down;
+        document.getElementById('kpi-occ').textContent = `${Math.round(occSum / BUSES.length)}%`;
+
+        const pauseBtn = document.getElementById('btn-sim-pause');
+        pauseBtn.textContent = st.paused ? 'RESUME SIM' : 'PAUSE SIM';
+
+        // Draw map
+        const w = canvas.width / (window.devicePixelRatio || 1);
+        const h = canvas.height / (window.devicePixelRatio || 1);
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.strokeStyle = 'rgba(79, 70, 51, 0.2)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < w; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+        for (let gy = 0; gy < h; gy += 40) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+        ROUTES.forEach(r => {
+          ctx.beginPath();
+          r.stops.forEach((sid, i) => {
+            const s = stopMap[sid];
+            if (i === 0) ctx.moveTo(s.x * w, s.y * h);
+            else ctx.lineTo(s.x * w, s.y * h);
+          });
+          ctx.strokeStyle = 'rgba(155, 143, 121, 0.3)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        });
+
+        BUSES.forEach(b => {
+          const px = b.x * w, py = b.y * h;
+          ctx.beginPath();
+          ctx.arc(px, py, 5, 0, Math.PI * 2);
+          ctx.fillStyle = b.status === 'BREAKDOWN' ? '#FFB4AB' : (b.status === 'DELAYED' ? '#EAB308' : '#4AE176');
+          ctx.fill();
+          ctx.font = '500 10px "IBM Plex Mono", monospace';
+          ctx.fillStyle = '#E8E1DD';
+          ctx.fillText(b.id, px + 7, py + 3);
+        });
+      }
+
+      function renderLists() {
+        const st = getSimOverrides();
+        const fleetEl = document.getElementById('fleet-list');
+        fleetEl.innerHTML = '';
+        BUSES.forEach(b => {
+          const row = document.createElement('div');
+          row.className = 'p-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-2';
+          const badgeCls = b.status === 'BREAKDOWN' ? 'text-error' : (b.status === 'DELAYED' ? 'text-primary' : 'text-secondary');
+          row.innerHTML = `
+            <div>
+              <span class="font-mono text-mono-md text-on-surface">${b.id}</span>
+              <span class="font-mono text-label-sm text-outline ml-2">${b.routeId} · ${b.occupancy}/50</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="font-mono text-label-sm ${badgeCls} mr-2">${b.status}</span>
+              <button data-act="delay" data-id="${b.id}" class="px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-label-sm text-primary hover:border-primary">Delay</button>
+              <button data-act="restore" data-id="${b.id}" class="px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-label-sm text-secondary hover:border-secondary">Restore</button>
+            </div>
+          `;
+          fleetEl.appendChild(row);
+        });
+
+        const incEl = document.getElementById('incident-list');
+        const flagged = BUSES.filter(b => b.status !== 'ACTIVE');
+        incEl.innerHTML = flagged.length ? '' : '<p class="font-body text-body-md text-outline">No active incidents in simulation.</p>';
+        flagged.forEach(b => {
+          const item = document.createElement('div');
+          item.className = 'p-gutter-sm rounded-sm bg-surface-container-lowest border border-error/40 flex items-center justify-between';
+          item.innerHTML = `
+            <div>
+              <span class="font-mono text-label-sm text-error">${b.status} · ${b.id}</span>
+              <p class="font-body text-body-md text-on-surface-variant">Route ${b.routeId} near ${b.nextStop}</p>
+            </div>
+            <button data-act="restore" data-id="${b.id}" class="px-2 py-1 rounded-sm bg-secondary text-on-secondary font-mono text-label-sm">RESOLVE</button>
+          `;
+          incEl.appendChild(item);
+        });
+
+        const routeEl = document.getElementById('route-list');
+        routeEl.innerHTML = '';
+        ROUTES.forEach(r => {
+          const cnt = BUSES.filter(b => b.routeId === r.id).length;
+          const row = document.createElement('div');
+          row.className = 'p-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant flex items-center justify-between';
+          row.innerHTML = `
+            <div>
+              <span class="font-mono text-label-sm text-primary">${r.id}</span>
+              <span class="font-body text-body-md text-on-surface ml-2">${r.name}</span>
+            </div>
+            <span class="font-mono text-label-sm text-secondary">${cnt} BUSES</span>
+          `;
+          routeEl.appendChild(row);
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const st = getSimOverrides();
+        if (btn.dataset.act === 'delay') {
+          if (!st.delayedIds.includes(id)) st.delayedIds.push(id);
+        } else if (btn.dataset.act === 'restore') {
+          st.delayedIds = st.delayedIds.filter(x => x !== id);
+          st.breakdownIds = st.breakdownIds.filter(x => x !== id);
+        }
+        saveSimOverrides(st);
+        tick();
+        renderLists();
+      });
+
+      document.getElementById('btn-sim-pause').addEventListener('click', () => {
+        const st = getSimOverrides();
+        st.paused = !st.paused;
+        saveSimOverrides(st);
+        tick();
+      });
+      document.getElementById('sim-speed').addEventListener('change', (e) => {
+        const st = getSimOverrides();
+        st.speedMultiplier = parseInt(e.target.value, 10) || 1;
+        saveSimOverrides(st);
+      });
+      document.getElementById('btn-sim-reset').addEventListener('click', () => {
+        saveSimOverrides({ paused: false, speedMultiplier: 1, delayedIds: ['VZ-05', 'VZ-14', 'VZ-22'], breakdownIds: [] });
+        tick();
+        renderLists();
+      });
+
+      // Tabs
+      document.querySelectorAll('.cmd-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.cmd-tab').forEach(t => {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'cmd-tab flex-1 py-gutter-xs rounded-sm text-on-surface-variant font-body text-label-lg';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'cmd-tab flex-1 py-gutter-xs rounded-sm bg-primary text-on-primary font-body text-label-lg';
+          document.querySelectorAll('.cmd-panel').forEach(p => p.classList.add('hidden'));
+          const target = tab.id.replace('tab-', 'panel-');
+          document.getElementById(target).classList.remove('hidden');
+        });
+      });
+
+      // Command Interface
+      document.getElementById('cmd-query-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = document.getElementById('cmd-query-input').value.toLowerCase();
+        const out = document.getElementById('cmd-query-output');
+        if (q.includes('delayed')) {
+          const d = BUSES.filter(b => b.status === 'DELAYED');
+          out.textContent = d.length ? `DELAYED (${d.length}): ${d.map(b => `${b.id} (${b.routeId})`).join(', ')}` : 'No delayed vehicles.';
+        } else if (q.includes('route 4') || q.includes('r4')) {
+          const r4 = BUSES.filter(b => b.routeId === 'R4');
+          out.textContent = `ROUTE R4 (${r4.length} buses): ${r4.map(b => `${b.id} [${b.status}]`).join(', ')}`;
+        } else {
+          const act = BUSES.filter(b => b.status !== 'BREAKDOWN').length;
+          out.textContent = `OPERATING: ${act}/${BUSES.length} simulated vehicles active across 10 routes.`;
+        }
+      });
+
+      function loop() {
+        tick();
+        requestAnimationFrame(loop);
+      }
+      tick();
+      renderLists();
+      loop();
+    })();
+  </script>
+
+
+</body></html>

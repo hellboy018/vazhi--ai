@@ -1,0 +1,6 @@
+{
+  "name": "VAZHIAI — Madurai Transit Digital Twin",
+  "description": "Real-time simulated Madurai public transit digital twin with Passenger World, Vazhi Voice Assistant, Driver Console, and Authority Command Center.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
